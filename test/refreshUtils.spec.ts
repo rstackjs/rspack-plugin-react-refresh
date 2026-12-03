@@ -73,16 +73,21 @@ it('releases the previous exports once a hot update has compared them', () => {
 
   // Same boundary signature: the update is accepted and the old exports are released.
   const second = runVersion({ default: Component }, first.dispose());
+  rs.advanceTimersByTime(30);
   expect(second.hot.invalidate).not.toHaveBeenCalled();
-  expect(Object.values(second.hot.data ?? {})).not.toContain(firstExports);
+  expect(performReactRefresh).toHaveBeenCalledTimes(1);
+  expect(second.hot.data).toEqual({});
 
-  // The previous exports are still read before they are released.
+  // Changed boundary signature: the previous exports are compared, then released.
   const third = runVersion(
     { default: Component, Other: () => null },
     second.dispose(),
   );
   expect(third.hot.invalidate).toHaveBeenCalledTimes(1);
+  expect(third.hot.data).toEqual({});
 
-  rs.advanceTimersByTime(30);
-  expect(performReactRefresh).toHaveBeenCalledTimes(1);
+  // No longer a boundary: the previous exports still invalidate, then are released.
+  const fourth = runVersion({ value: 1 }, third.dispose());
+  expect(fourth.hot.invalidate).toHaveBeenCalledTimes(1);
+  expect(fourth.hot.data).toEqual({});
 });

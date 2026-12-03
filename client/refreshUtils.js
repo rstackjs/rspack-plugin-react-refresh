@@ -216,8 +216,8 @@ function executeRuntime(moduleExports, moduleId, hot, isTest) {
     let prevExports;
     if (isHotUpdate) {
       prevExports = hot.data.prevExports;
-      // `hot.data` lives as long as this module version does. Release the previous
-      // exports so that module versions do not keep each other alive.
+      // `hot.data` stays reachable until this module is next disposed. Release the
+      // previous exports so that each version does not retain the one before it.
       delete hot.data.prevExports;
     }
 
