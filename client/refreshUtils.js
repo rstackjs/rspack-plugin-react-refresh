@@ -216,6 +216,9 @@ function executeRuntime(moduleExports, moduleId, hot, isTest) {
     let prevExports;
     if (isHotUpdate) {
       prevExports = hot.data.prevExports;
+      // `hot.data` lives as long as this module version does. Release the previous
+      // exports so that module versions do not keep each other alive.
+      delete hot.data.prevExports;
     }
 
     if (isReactRefreshBoundary(moduleExports)) {
