@@ -35,10 +35,10 @@
     "dist"
   ],
   "devDependencies": {
-    "@rspack/core": "2.3.2",
-    "@types/node": "^24.19.2",
+    "@rspack/core": "2.3.7",
+    "@types/node": "^24.19.5",
     "react-refresh": "^0.19.0",
-    "rstack": "^0.9.5",
+    "rstack": "^0.10.2",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
@@ -50,7 +50,7 @@
       "optional": true
     }
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.29.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
